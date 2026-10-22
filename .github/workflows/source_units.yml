@@ -1,7 +1,8 @@
 name: Source unit tests
 
-# Run the unit tests (nox session "unit_tests") from the source tree on the
-# three operating systems and the four supported Python versions.
+# Run the unit tests (nox session "unit_tests") from the source tree on ubuntu
+# and macos, for Python 3.12 to 3.14.  Windows is not officially supported; its
+# tests are in source_units_windows.yml, which is run manually.
 on:
     push:
         branches:
@@ -37,7 +38,6 @@ jobs:
                 os:
                     - ubuntu-latest
                     - macos-latest
-                    - windows-latest
                 python-version:
                     - "3.12"
                     - "3.13"

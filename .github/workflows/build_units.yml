@@ -1,7 +1,9 @@
 name: Build unit testing
 
 # Run the unit tests on built package.  The package is built and uploaded
-# to a devpi server, then installed from there.
+# to a devpi server, then installed from there.  This runs on ubuntu and macos.
+# Windows is not officially supported; its tests are in
+# build_units_windows.yml, which is run manually.
 on:
     push:
         branches:
@@ -37,7 +39,6 @@ jobs:
                 os:
                     - ubuntu-latest
                     - macos-latest
-                    - windows-latest
                 python-version:
                     - "3.12"
                     - "3.13"
