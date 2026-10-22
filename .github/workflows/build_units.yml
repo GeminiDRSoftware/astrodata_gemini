@@ -79,3 +79,17 @@ jobs:
 
             - name: Build and run unit tests
               run: nox -s "build_tests_unit-${{ matrix.python-version }}" -- -vv -m github
+
+            # The devpi server output is written to a file in the session's
+            # tmp directory (see DevpiServerManager).  Keep it when the run
+            # fails, to find out what the server was doing.  The .nox folder
+            # is hidden, so hidden files must be included.
+            - name: Upload the devpi server log
+              if: failure()
+              uses: actions/upload-artifact@v7
+              with:
+                  name: devpi-server-log-${{ matrix.os }}-py${{ matrix.python-version }}
+                  path: .nox/build_tests_unit-*/tmp/devpi-server.log
+                  include-hidden-files: true
+                  if-no-files-found: ignore
+                  retention-days: 7

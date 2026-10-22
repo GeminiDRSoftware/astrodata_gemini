@@ -49,9 +49,20 @@ class DevpiServerManager:
         self.configure_devpi_tmp_dir()
 
     def __enter__(self):
-        """Start the devpi server."""
-        self.generate_config_file()
-        self.start_devpi_server()
+        """Start the devpi server.
+
+        If anything goes wrong, ``__exit__`` is not called by the ``with``
+        statement, so stop the server and remove its files here.
+        """
+        try:
+            self.generate_config_file()
+            self.start_devpi_server()
+        except BaseException:
+            self.log_server_output()
+            self.stop_devpi_server()
+            raise
+
+        return self
 
     def __exit__(self, exc_type, exc_value, traceback):
         """Stop the devpi server."""
@@ -205,9 +216,10 @@ class DevpiServerManager:
 
         session.log("Stopping devpi server...")
 
-        if self.server_process is not None:
-            self.server_process.terminate()
-            self.server_process.wait()
+        process = self.server_process
+        if process is not None and process.poll() is None:
+            process.terminate()
+            process.wait()
 
         if tmp_dir is not None and tmp_dir.exists():
             # tmp_dir should be the absolute path by now.
