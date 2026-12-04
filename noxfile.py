@@ -206,6 +206,31 @@ def _parse_conda_json(session, output):
     session.error(f"Unexpected output from conda:\n{output[:2000]}")
 
 
+def _conda_error_details(result):
+    """Return the useful details of a conda JSON error as one string.
+
+    Arguments
+    ---------
+    result : dict
+        The parsed JSON document that conda printed for a failed command.
+
+    Returns
+    -------
+    str
+        The error message, with the URL, HTTP status and channel when conda
+        provides them.
+    """
+    parts = [
+        f"{key}={result[key]!r}"
+        for key in ("url", "status_code", "reason", "elapsed_time", "channel")
+        if result.get(key) not in (None, "")
+    ]
+    message = " ".join(str(result.get("message", "")).split())
+    if message:
+        parts.insert(0, message)
+    return "; ".join(parts) or "no details in conda output"
+
+
 def _missing_on_conda(session, python_version, requirements, channels):
     """Return the names of the requirements that conda cannot provide.
 
@@ -240,8 +265,11 @@ def _missing_on_conda(session, python_version, requirements, channels):
     channel_args = [arg for ch in channels for arg in ("-c", ch)]
     probe_prefix = str(Path(session.create_tmp()) / "probe")
 
-    # The astroconda channel fails at random, so try a few times.
+    # The channels (astroconda in particular) fail at random, so try a few
+    # times.  These are the errors that are worth another try.
+    retry_errors = ("UnavailableInvalidChannel",)
     attempts = 3
+    last_error = None
     for attempt in range(1, attempts + 1):
         output = session.run(
             "conda", "create", "--dry-run", "--json",
@@ -257,14 +285,23 @@ def _missing_on_conda(session, python_version, requirements, channels):
             return set()
         if error == "PackagesNotFoundError":
             return {_requirement_name(p) for p in result["packages"]}
-        if error != "UnavailableInvalidChannel":
-            session.error(f"conda could not check the packages: {error}")
 
-        session.log(f"conda channel error (attempt {attempt}/{attempts})")
+        # The output is silent, so the details (URL, HTTP status, timeout)
+        # are only visible if they are logged here.
+        details = _conda_error_details(result)
+        last_error = f"{error}: {details}"
+        if error not in retry_errors:
+            session.error(f"conda could not check the packages: {last_error}")
+
+        session.log(
+            f"conda channel error (attempt {attempt}/{attempts}): {last_error}"
+        )
         if attempt < attempts:
             time.sleep(5)
 
-    session.error("The conda channels are not available.")
+    session.error(
+        f"The conda channels are not available.  Last error: {last_error}"
+    )
 
 
 def install_conda_test_dependencies(session, packages=None, optionals=[]):
