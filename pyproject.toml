@@ -59,7 +59,7 @@ build_test = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["astrodata_gemini"]
+include = ["astrodata_gemini*"]
 
 [tool.setuptools_scm]
 version_scheme = "post-release"
