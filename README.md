@@ -32,7 +32,7 @@
 astrodata_gemini
 ================
 [![Project Status: Development – The project being refactored,.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
-![Supported python versions -- 3.11, 3.12, 3.13, and 3.14](https://img.shields.io/badge/3.11|3.12|3.13|3.14-%234b8bbe?logo=Python&logoColor=%234b8bbe&label=For%20Python%3A)
+![Supported python versions -- 3.12, 3.13, and 3.14](https://img.shields.io/badge/3.11|3.12|3.13|3.14-%234b8bbe?logo=Python&logoColor=%234b8bbe&label=For%20Python%3A)
 <!--[![DOI Badge][zenodo DOI badge]][zenodo DOI link]-->
 
 ### Tests

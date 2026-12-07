@@ -168,3 +168,6 @@ dmypy.json
 
 # Artifacts
 _badges/
+_test_data_cache/
+TODO
+
