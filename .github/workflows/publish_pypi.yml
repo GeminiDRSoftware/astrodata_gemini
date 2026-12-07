@@ -1,0 +1,55 @@
+name: PyPI package
+
+on:
+  push:
+    tags:
+      # Matches any tags; tags are only used for versioning in this project.
+      - '*'
+      - '!*dev*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  source_test:
+    # This runs the test files on the repository before publishing it.
+    name: Source tests
+    uses: ./.github/workflows/source_units.yml
+
+  build_test:
+    name: Build tests
+    uses: ./.github/workflows/build_units.yml
+
+  build:
+    name: Build package
+    needs: [source_test, build_test]
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/publish_pure_python.yml@v2
+    with:
+      python-version: '3.14'
+      save_artifacts: true
+      upload_to_pypi: false   # never let this workflow attempt the upload itself
+
+  upload:
+    name: Upload to PyPI
+    if: ${{ github.event_name != 'workflow_dispatch' }}
+    needs: [build]
+    runs-on: ubuntu-latest
+
+    environment:
+      name: pypi
+      url: https://pypi.org/project/astrodata-gemini/
+
+    permissions:
+      id-token: write   # required for trusted publishing
+
+    steps:
+      - name: Download built dists
+        uses: actions/download-artifact@v7
+        with:
+          merge-multiple: true
+          pattern: dist-*
+          path: dist
+
+      - name: Publish the package
+        uses: pypa/gh-action-pypi-publish@release/v1
