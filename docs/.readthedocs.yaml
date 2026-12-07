@@ -24,9 +24,13 @@ sphinx:
 #    - pdf
 
 # Optionally declare the Python requirements required to build your docs
+# The "docs" extra in pyproject.toml lists the documentation dependencies
+# (sphinx, sphinx-automodapi, sphinx-copybutton, sphinx-rtd-theme).  It is
+# the same list that the nox "docs" session uses.
 python:
    install:
-   - requirements: docs/requirements.txt
    - method: pip
      path: .
+     extra_requirements:
+       - docs
 
