@@ -54,7 +54,13 @@ def _check_import_path():
             f"Unset PYTHONPATH or remove the offending entry and retry."
         )
 
-_check_import_path()
+# Read the Docs installs the package from the checkout into the build
+# environment's site-packages (a regular, non-editable install), so the
+# package legitimately lives outside the repo root there.  The check is only
+# meant to catch a stray local PYTHONPATH, which cannot happen on Read the
+# Docs, so skip it.  READTHEDOCS is set to "True" by Read the Docs.
+if os.environ.get("READTHEDOCS") != "True":
+    _check_import_path()
 
 # --- End of PYTHONPATH check ------------
 
