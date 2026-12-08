@@ -30,6 +30,9 @@ jobs:
         name: "Python ${{ matrix.python-version }} on ${{ matrix.os }}"
         runs-on: ${{ matrix.os }}
         timeout-minutes: 60
+        # contents: write lets the badge step push to the gh-pages branch.
+        permissions:
+            contents: write
 
         strategy:
             # Let the other combinations finish when one fails.
@@ -85,3 +88,32 @@ jobs:
                   path: .coverage
                   include-hidden-files: true
                   if-no-files-found: ignore
+
+            # The badge is made once, from one leg of the matrix, and only
+            # for main.  The coverage session needs just the .coverage file
+            # from the steps above; it does not rerun the tests.
+            - name: Build the coverage badge
+              id: badge
+              if: >-
+                  matrix.os == 'ubuntu-latest'
+                  && matrix.python-version == '3.14'
+                  && github.ref == 'refs/heads/main'
+                  && github.event_name != 'pull_request'
+              run: python -m nox -s coverage
+
+            - name: Publish the badge
+              if: steps.badge.conclusion == 'success'
+              uses: peaceiris/actions-gh-pages@v4
+              with:
+                  github_token: ${{ secrets.GITHUB_TOKEN }}
+                  publish_dir: ./_badges
+                  destination_dir: badges
+                  keep_files: true
+
+            - name: Publish the redirect to the documentation
+              if: steps.badge.conclusion == 'success'
+              uses: peaceiris/actions-gh-pages@v4
+              with:
+                  github_token: ${{ secrets.GITHUB_TOKEN }}
+                  publish_dir: ./.github/pages
+                  keep_files: true
