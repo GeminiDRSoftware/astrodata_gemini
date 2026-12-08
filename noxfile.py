@@ -510,7 +510,8 @@ def coverage(session):
         "genbadge",
         "coverage",
         "-i", "./coverage.xml",
-        "-o", "_badges/coverage.svg"
+        "-o", "_badges/coverage.svg",
+        "--local",  # Avoid shields.io; errors (e.g.520) end up in the SVG.
     )  # fmt: skip
 
 
