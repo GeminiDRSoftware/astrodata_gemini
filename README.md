@@ -8,42 +8,40 @@
 [DRAGONS citation]: https://zenodo.org/records/10841622
 <!-- [zenodo DOI link]: -->
 
-<!--
+
 [coverage badge]: https://geminidrsoftware.github.io/astrodata_gemini/badges/coverage.svg
-[docs build badge]: https://github.com/GeminiDRSoftware/astrodata_gemini/actions/workflows/documentation.yml/badge.svg
-[pypi packaging badge]: https://github.com/GeminiDRSoftware/astrodata_gemini/actions/workflows/publish_pypi.yml/badge.svg
-[pypi package version badge]: https://img.shields.io/pypi/v/astrodata_gemini
-[source test status badge]: https://github.com/GeminiDRSoftware/astrodata_gemini/actions/workflows/source_tests.yml/badge.svg
-[build test status badge]: https://github.com/GeminiDRSoftware/astrodata_gemini/actions/workflows/build_tests.yml/badge.svg
-[zenodo DOI badge]: https://img.shields.io/badge/DOI-10.5281%2Fzenodo.14804282-blue.svg <- FIX
+[docs build badge]: https://github.com/GeminiDRSoftware/astrodata_gemini/actions/workflows/docs_sphinx_build.yml/badge.svg
+<!--[pypi packaging badge]: https://github.com/GeminiDRSoftware/astrodata_gemini/actions/workflows/publish_pypi.yml/badge.svg
+[pypi package version badge]: https://img.shields.io/pypi/v/astrodata_gemini -->
+[source test status badge]: https://github.com/GeminiDRSoftware/astrodata_gemini/actions/workflows/source_units.yml/badge.svg
+[build test status badge]: https://github.com/GeminiDRSoftware/astrodata_gemini/actions/workflows/build_units.yml/badge.svg
+<!--[zenodo DOI badge]: https://img.shields.io/badge/DOI-10.5281%2Fzenodo.14804282-blue.svg <- FIX
 -->
 
-<!--
 <p align="center">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GeminiDRSoftware/astrodata_gemini/main/docs/static/logo_dark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GeminiDRSoftware/astrodata_gemini/main/docs/images/adgemini_logo_dark.svg">
   <img
-  alt="A logo of a stylized blue dragon inside a similarly blue shell. A yellow star lies at the center, together with the dragon shape forming a stylized letter A."
-  src="https://raw.githubusercontent.com/GeminiDRSoftware/astrodata_gemini/main/docs/static/logo_dark.svg"
+  alt="A logo of a stylized blue dragon inside a similarly blue shell. A yellow star lies at the center, together with the dragon shape forming a stylized letter A. GEMINI written in yellow."
+  src="https://raw.githubusercontent.com/GeminiDRSoftware/astrodata_gemini/main/docs/images/adgemini_logo_dark.svg"
   style="display: block; width: 20%; height: auto; float: center"
   >
-</p>
--->
+</p></p>
 
 astrodata_gemini
 ================
 [![Project Status: Development – The project being refactored,.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
-![Supported python versions -- 3.12, 3.13, and 3.14](https://img.shields.io/badge/3.11|3.12|3.13|3.14-%234b8bbe?logo=Python&logoColor=%234b8bbe&label=For%20Python%3A)
+![Supported python versions -- 3.12, 3.13, and 3.14](https://img.shields.io/badge/3.12|3.13|3.14-%234b8bbe?logo=Python&logoColor=%234b8bbe&label=For%20Python%3A)
 <!--[![DOI Badge][zenodo DOI badge]][zenodo DOI link]-->
 
 ### Tests
-<!-- ![A badge displaying the testing coverage percentage of this repository.][coverage badge]
+![A badge displaying the testing coverage percentage of this repository.][coverage badge]
 ![Source test status badge][source test status badge]
-![Build/Release test status badge][build test status badge] -->
+![Build/Release test status badge][build test status badge]
 
 
 ### Building & Publishing
-<!-- ![Documentation build status badge][docs build badge]
-![pypi packaging status badge][pypi packaging badge]
+![Documentation build status badge][docs build badge]
+<!-- ![pypi packaging status badge][pypi packaging badge]
 [![PyPI version badge][pypi package version badge]][pypi package version badge] -->
 
 <!-- Clearing the logo for the next header -->
