@@ -1,0 +1,25 @@
+Some of the tests rely on processed files that are not included in the
+repository.  The files are DRAGONS outputs.
+
+The files are to be organized as follows:
+
+    units/
+        test_ghost/
+            inputs
+                S20230214S0025_blue001.fits
+                S20230214S0025_red001.fits
+                S20230214S0025_slit.fits
+        test_igrins2/
+            inputs
+                N20260303S0289_H.fits
+
+How to generate the files
+-------------------------
+
+GHOST:
+  * Download S20230214S0025.fits from archive.gemini.edu
+  * Run DRAGONS:  `reduce S20230214S0025.fits`
+
+IGRINS-2:
+  * Download N20260303S0289.fits from archive.gemini.edu
+  * Run DRAGONS:  `reduce N20260303S0289.fits`
