@@ -37,7 +37,7 @@ body:
     attributes:
       label: Version
       description: What version of our software are you running?
-      value: "run `python -c \"import astrodata_gemini; print(astrodata_gemini.version)\"` to print the version to the terminal."
+      value: "run `python -c \"import astrodata_gemini; print(astrodata_gemini.__version__)\"` to print the version to the terminal."
     validations:
       required: true
   - type: textarea
