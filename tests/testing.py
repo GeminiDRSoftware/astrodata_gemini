@@ -5,9 +5,10 @@ from pathlib import Path
 
 import astrodata
 import pytest
-from astrodata.testing import download_from_archive
+from astrodata.testing import GEMINI_ARCHIVE_URL, download_from_archive
 
 from . import conftest
+from .archive_paths import ARCHIVE_PATHS
 
 
 def _purge_astrofaker_from_sys_modules():
@@ -28,6 +29,16 @@ def astrofaker():
     astrodata.factory._registry.clear()
     astrodata.factory._registry.update(copy.deepcopy(conftest._CLEAN_REGISTRY))
     _purge_astrofaker_from_sys_modules()
+
+
+def archive_url(filename):
+    """Return the archive URL of a file, or None if the default will do.
+
+    Reduced files that exist in several versions need the path (processing
+    tag) in the URL.  See ``archive_paths.py``.
+    """
+    path = ARCHIVE_PATHS.get(filename)
+    return f"{GEMINI_ARCHIVE_URL}{path}/{filename}" if path else None
 
 
 def find_test_data(filename, store_location):
@@ -58,7 +69,11 @@ def find_test_data(filename, store_location):
     failed_to_download = False
     try:
         ad = astrodata.open(
-            download_from_archive(filename, env_var="ADGEMINI_TESTDATA")
+            download_from_archive(
+                filename,
+                env_var="ADGEMINI_TESTDATA",
+                url=archive_url(filename),
+            )
         )
     except OSError:
         skip_message = (
