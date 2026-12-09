@@ -27,7 +27,7 @@ defaults:
 
 jobs:
     unit_tests:
-        name: "Python ${{ matrix.python-version }} on ${{ matrix.os }}"
+        name: "Unit testing - Python ${{ matrix.python-version }} on ${{ matrix.os }}"
         runs-on: ${{ matrix.os }}
         timeout-minutes: 60
         # contents: write lets the badge step push to the gh-pages branch.
