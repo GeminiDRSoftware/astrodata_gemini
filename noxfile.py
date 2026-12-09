@@ -583,13 +583,29 @@ def pre_download_test_data(session):
 
     all_keys = set(lut_tags_dict.keys()) | desc_all_keys
 
+    # Reduced files that need a path (processing tag) in the download URL.
+    archive_paths = get_lut_data(
+        "archive_paths",
+        SessionVariables.unit_test_dir.parent / "archive_paths.py",
+    ).ARCHIVE_PATHS
+
     failed_to_download = []
     for _, filename in all_keys:
+        # GEMINI_ARCHIVE_URL is imported in the command, not here: the
+        # command runs in the session environment, where astrodata is
+        # installed, so the URL cannot get out of date with astrodata's.
+        archive_path = archive_paths.get(filename)
+        url = (
+            f"GEMINI_ARCHIVE_URL + '{archive_path}/{filename}'"
+            if archive_path
+            else "None"
+        )
         cmd = (
             "import astrodata; "
+            "from astrodata.testing import GEMINI_ARCHIVE_URL; "
             "path = astrodata.testing.download_from_archive("
             f"'{filename}', env_var='ADGEMINI_TESTDATA', "
-            "fail_on_error=False); "
+            f"url={url}, fail_on_error=False); "
             "print('DOWNLOAD_FAILED' if path is None else path)"
         )
         output = session.run("python", "-c", cmd, silent=True)
@@ -605,7 +621,7 @@ def pre_download_test_data(session):
     if failed_to_download:
         session.log(
             f"{RED}Failed to download the following files (they might be "
-            f"derivatives: {RESET}\n{'\n'.join(failed_to_download)}\n"
+            f"derivatives): {RESET}\n{'\n'.join(failed_to_download)}\n"
         )
 
 
