@@ -381,10 +381,14 @@ def write_req_file(session, optionals=[]):
     # Get the dependencies from pyproject.toml
     toml_config = nox.project.load_toml(PYPROJECT)
     requirements = toml_config["project"]["dependencies"]
+    groups = toml_config.get("dependency-groups", {})
     for optional in optionals:
         requirements += toml_config["project"]["optional-dependencies"].get(
             optional, []
         )
+        # Development-only requirements that PyPI would reject in an extra,
+        # e.g. direct URLs.  See [dependency-groups] in pyproject.toml.
+        requirements += groups.get(f"{optional}-vcs", [])
 
     # Write the requirements to a temporary file
     req_file_path = Path(session.create_tmp()) / "requirements.txt"
